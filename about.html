@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>About Ella | Ella's Scents</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark: #121212;
+            --cream: #f9f7f2;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            line-height: 1.8;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 8%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links>a,
+        .dropdown .dropbtn {
+            text-decoration: none;
+            color: var(--dark);
+            margin-left: 30px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            padding: 0;
+        }
+
+        .nav-links>a:hover,
+        .dropdown:hover .dropbtn {
+            color: var(--gold);
+        }
+
+        /* Dropdown Contact Me */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+            margin-left: 30px;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.1);
+            z-index: 1;
+            top: 100%;
+            right: 0;
+            margin-top: 20px;
+            border-radius: 4px;
+            border: 1px solid #eee;
+        }
+
+        .dropdown-content a {
+            color: var(--dark);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background 0.3s, color 0.3s;
+            margin: 0;
+            /* Override nav link margin */
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--cream);
+            color: var(--gold);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Page Background matching Hero */
+        .page-background {
+            background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url('hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        /* About Section Layout */
+        .about-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5rem 8%;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+
+        .main-portrait-img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 4px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            display: block;
+        }
+
+        .about-content {
+            flex: 1;
+            min-width: 320px;
+        }
+
+        .about-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            font-style: italic;
+            color: var(--dark);
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            color: var(--gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            color: #333;
+        }
+
+        /* Image Gallery Space */
+        .gallery-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-top: 2rem;
+            font-style: italic;
+            color: var(--dark);
+        }
+
+        .gallery {
+            padding: 2rem 8% 6rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            height: 350px;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .about-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .about-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="ella.html" class="logo">ELLA'S SCENTS</a>
+        <div class="nav-links">
+            <a href="ella.html#scents">The Scents</a>
+            <a href="about.html" style="color: var(--gold);">About Ella</a>
+            <div class="dropdown">
+                <button class="dropbtn">Contact Me ▾</button>
+                <div class="dropdown-content">
+                    <a href="#whatsapp">WhatsApp</a>
+                    <a href="#snapchat">Snapchat</a>
+                    <a href="#tiktok">TikTok</a>
+                    <a href="#instagram">Instagram</a>
+                </div>
+            </div>
+            <a href="cart.php">Cart (0)</a>
+        </div>
+    </nav>
+
+    <div class="page-background">
+        <section class="about-container">
+            <div class="about-image">
+                <img src="c:\Users\IDOWU OLUWADAMILARE\Downloads\photo_2026-03-20_15-57-12.jpg" alt="Ella's Portrait"
+                    class="main-portrait-img">
+            </div>
+            <div class="about-content">
+                <span class="subtitle">Meet The Founder</span>
+                <h1>Her Story,<br>Her Scent</h1>
+                <p>
+                    Ella is a dynamic and passionate 200-level Mass Communication student at the National Open
+                    University of Nigeria (NOUN). Balancing the rigorous demands of her academic journey with an
+                    entrepreneurial spirit, she possesses a rare blend of dedication, creativity, and resilience.
+                </p>
+                <p>
+                    From a young age, Ella discovered she had an exceptionally keen sense of smell—an innate gift for
+                    distinguishing the subtle notes, delicate accords, and intricate layers of fine fragrances. What
+                    started as a personal fascination soon blossomed into a profound passion for the art of perfumery.
+                </p>
+                <p>
+                    Driven by her unwavering work ethic, Ella realized that her unique talent was meant to be shared.
+                    Guided by her studies in mass communication and her natural artistic flair, she took a bold step to
+                    monetize her gift, establishing <strong>Ella's Scents</strong> to bring her exquisitely curated
+                    olfactory experiences to the world.
+                </p>
+                <p>
+                    Every fragrance in the collection reflects her commitment to elegance, quality, and the poetic
+                    beauty of a captivating scent. For Ella, perfume is more than a fragrance—it is an invisible
+                    signature that lingers long after you've left the room.
+                </p>
+            </div>
+        </section>
+
+        <h2 class="gallery-title">A Glimpse into the Journey</h2>
+        <section class="gallery">
+            <div class="gallery-item">
+                <img src="c:\Users\IDOWU OLUWADAMILARE\Downloads\photo_2026-03-20_15-53-28.jpg" alt="Gallery Image 1"
+                    class="gallery-img">
+            </div>
+            <div class="gallery-item">
+                <img src="c:\Users\IDOWU OLUWADAMILARE\Downloads\photo_2026-03-20_16-01-20.jpg" alt="Gallery Image 2"
+                    class="gallery-img">
+            </div>
+            <div class="gallery-item">
+                <img src="c:\Users\IDOWU OLUWADAMILARE\Downloads\photo_2026-03-20_15-53-40.jpg" alt="Gallery Image 3"
+                    class="gallery-img">
+            </div>
+        </section>
+    </div>
+
+</body>
+
+</html>

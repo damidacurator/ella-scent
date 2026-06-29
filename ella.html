@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ella's Scents | Haute Parfumerie</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark: #121212;
+            --cream: #f9f7f2;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 8%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+        }
+
+        .nav-links > a, .dropdown .dropbtn {
+            text-decoration: none;
+            color: var(--dark);
+            margin-left: 30px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            padding: 0;
+            transition: color 0.3s;
+        }
+        .nav-links > a:hover, .dropdown:hover .dropbtn { color: var(--gold); }
+        .dropdown { position: relative; display: inline-block; margin-left: 30px; }
+        .dropdown-content {
+            display: none; position: absolute; background-color: white;
+            min-width: 160px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.1);
+            z-index: 1; top: 100%; right: 0; margin-top: 20px; border-radius: 4px; border: 1px solid #eee;
+        }
+        .dropdown-content a {
+            color: var(--dark); padding: 12px 16px; text-decoration: none;
+            display: block; font-size: 0.8rem; text-transform: uppercase; margin: 0;
+            transition: background 0.3s, color 0.3s;
+        }
+        .dropdown-content a:hover { background-color: var(--cream); color: var(--gold); }
+        .dropdown:hover .dropdown-content { display: block; }
+
+        /* Hero Section */
+        .hero {
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), url('hero-bg.jpg');
+            background-size: cover;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-style: italic;
+        }
+
+        /* Fragrance Selection Grid */
+        .scents-container {
+            padding: 5rem 8%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .price {
+            color: var(--gold);
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .add-btn {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">ELLA'S SCENTS</div>
+        <div class="nav-links">
+            <a href="#scents">The Scents</a>
+            <a href="about.html">About Ella</a>
+            <div class="dropdown">
+                <button class="dropbtn">Contact Me ▾</button>
+                <div class="dropdown-content">
+                    <a href="#whatsapp">WhatsApp</a>
+                    <a href="#snapchat">Snapchat</a>
+                    <a href="#tiktok">TikTok</a>
+                    <a href="#instagram">Instagram</a>
+                </div>
+            </div>
+            <a href="cart.php">Cart (
+                <?php echo isset($_SESSION['cart']) ? count($_SESSION['cart']) : 0; ?>)
+            </a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div>
+            <p style="letter-spacing: 5px;">ESTABLISHED 2026</p>
+            <h1>The Poetry of Essence</h1>
+            <p>Discover a signature that lingers long after you've left the room.</p>
+        </div>
+    </section>
+
+    <section id="scents" class="scents-container">
+        <div class="product-card">
+            <img src="fragrance1.jpg" alt="Velvet Rose">
+            <h3>Velvet Rose</h3>
+            <p class="price">$140.00</p>
+            <form method="POST" action="cart_logic.php">
+                <input type="hidden" name="product_id" value="1">
+                <input type="hidden" name="product_name" value="Velvet Rose">
+                <input type="hidden" name="product_price" value="140">
+                <button type="submit" name="add_to_cart" class="add-btn">Add to Collection</button>
+            </form>
+        </div>
+    </section>
+
+</body>
+
+</html>

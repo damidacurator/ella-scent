@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura | Exquisite Fragrances</title>
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --accent: #c5a059; /* Gold */
+            --bg: #fdfbf8;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Playfair Display', serif; /* Use Google Fonts for this */
+            background-color: var(--bg);
+            color: var(--primary);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 10%;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo { font-size: 1.5rem; letter-spacing: 4px; text-transform: uppercase; font-weight: bold; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            margin-left: 2rem;
+            font-family: sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            height: 80vh;
+            padding: 0 10%;
+        }
+
+        .hero-content { flex: 1; }
+        .hero-image { flex: 1; text-align: right; }
+
+        h1 { font-size: 4rem; margin-bottom: 1rem; line-height: 1.1; }
+        p { font-family: sans-serif; color: #666; max-width: 400px; line-height: 1.6; }
+
+        .btn {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1rem 2.5rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            font-family: sans-serif;
+            transition: 0.3s;
+        }
+
+        .btn:hover { background: var(--accent); }
+
+        .perfume-img {
+            width: 80%;
+            filter: drop-shadow(20px 20px 50px rgba(0,0,0,0.1));
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">AURA</div>
+        <div class="nav-links">
+            <a href="#">Collections</a>
+            <a href="#">The Atelier</a>
+            <a href="#">Cart (0)</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Elegance <br> Captured.</h1>
+            <p>Experience the art of fine perfumery with scents crafted from the world's rarest botanical essences.</p>
+            <a href="#" class="btn">Explore Collection</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://via.placeholder.com/400x600" alt="Fragrance Bottle" class="perfume-img">
+        </div>
+    </section>
+
+</body>
+</html>
